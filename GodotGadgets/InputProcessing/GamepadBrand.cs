@@ -1,8 +1,10 @@
 ﻿namespace GodotGadgets.InputProcessing;
 
-public enum GamepadBrand
+public partial union GamepadBrand(GamepadBrand.Xbox, GamepadBrand.PlayStation, GamepadBrand.Nintendo);
+
+public partial union GamepadBrand
 {
-    Xbox,
-    PlayStation,
-    Nintendo,
+    public readonly record struct Xbox;
+    public readonly record struct PlayStation;
+    public readonly record struct Nintendo;
 }

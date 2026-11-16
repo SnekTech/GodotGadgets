@@ -54,9 +54,9 @@ public static class Gamepads
         "Nintendo", "Switch",
     };
 
-    static readonly InputDevice.Gamepad Xbox = new(GamepadBrand.Xbox);
-    static readonly InputDevice.Gamepad PlayStation = new(GamepadBrand.PlayStation);
-    static readonly InputDevice.Gamepad Nintendo = new(GamepadBrand.Nintendo);
+    static readonly InputDevice.Gamepad Xbox = new(new GamepadBrand.Xbox());
+    static readonly InputDevice.Gamepad PlayStation = new(new GamepadBrand.PlayStation());
+    static readonly InputDevice.Gamepad Nintendo = new(new GamepadBrand.Nintendo());
 
     static readonly Dictionary<int, GamepadBrand> BrandCache = [];
 
@@ -84,7 +84,6 @@ public static class Gamepads
             GamepadBrand.Xbox => Xbox,
             GamepadBrand.PlayStation => PlayStation,
             GamepadBrand.Nintendo => Nintendo,
-            _ => Xbox,
         };
     }
 
@@ -92,9 +91,9 @@ public static class Gamepads
     {
         GamepadBrand ToGamepadBrand() => deviceName switch
         {
-            _ when deviceName.ContainsAnyKeywordFrom(PlayStationKeywords) => GamepadBrand.PlayStation,
-            _ when deviceName.ContainsAnyKeywordFrom(NintendoKeywords) => GamepadBrand.Nintendo,
-            _ => GamepadBrand.Xbox,
+            _ when deviceName.ContainsAnyKeywordFrom(PlayStationKeywords) => new GamepadBrand.PlayStation(),
+            _ when deviceName.ContainsAnyKeywordFrom(NintendoKeywords) => new GamepadBrand.Nintendo(),
+            _ => new GamepadBrand.Xbox(),
         };
 
         bool ContainsAnyKeywordFrom(HashSet<string> keywords) =>

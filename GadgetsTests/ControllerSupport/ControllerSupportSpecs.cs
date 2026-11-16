@@ -5,7 +5,7 @@ namespace GadgetsTests.ControllerSupport;
 
 public sealed class ControllerSupportSpecs
 {
-    static readonly InputDevice.Gamepad Xbox = new(GamepadBrand.Xbox);
+    static readonly InputDevice.Gamepad Xbox = new(new GamepadBrand.Xbox());
 
     [Test]
     public void detector_starts_as_no_device()
